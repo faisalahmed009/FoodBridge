@@ -1,77 +1,147 @@
-# FoodBridge – Food Donation & Waste Management System
+# 🌱 FoodBridge — Desktop Food Donation Management System
 
-A Java console-based OOP university project. Restaurants/hotels/supermarkets (Donors) list safe surplus food; verified NGOs request it; verified volunteers accept approved delivery tasks; Admin verifies accounts, monitors activity, resolves complaints and generates reports.
+FoodBridge is a modern, responsive JavaFX desktop application designed to eliminate food waste by connecting food businesses (donors) directly with charities (NGOs) and community delivery volunteers.
 
-## Requirements
-- JDK 17 or later (switch expressions are used)
-- Terminal / Command Prompt, IntelliJ IDEA, or VS Code
+Built for academic evaluation, this project demonstrates clean Object-Oriented Programming (OOP), Model-View-Controller (MVC) architecture, and local file persistence without requiring external database engines or cloud infrastructure.
 
-## Run from the project root
+---
 
-### macOS / Linux
-```bash
-javac -d out src/foodbridge/*.java
-java -cp out foodbridge.FoodBridgeApp
+## 🌟 Key Features
+
+- **Four User Roles**: Separate interfaces and permissions for `ADMIN`, `DONOR`, `NGO`, and `VOLUNTEER`.
+- **Surplus Food Publishing**: Donors can list surplus meals with quantities, units, categories, preparation dates, expiry dates, and pickup instructions.
+- **NGO Request System**: NGOs browse available batches in real-time, search, filter by category, and request food with need statements.
+- **Volunteer Courier Dispatch**: Approved requests automatically generate delivery missions. Volunteers claim missions and update progress in real-time (`PICKED_UP` ➔ `IN_TRANSIT` ➔ `DELIVERED`).
+- **Administrative Control & Analytics**: Administrators monitor live platform statistics, manage users, review audit trails, and resolve user complaints.
+- **In-App Notifications**: Automatic real-time status alerts for requests, approvals, delivery updates, and support ticket resolutions.
+- **Durable Local File Storage**: All data safely persists to plain text files inside the `data/` folder using delimited format with automatic sanitization.
+
+---
+
+## 🆕 What's New in This Version
+
+**Bug fixes**
+- Dashboard opened **blank** after login (view was handed to the controller before it was built).
+- Dialogs **closed and lost your input** on a validation error; they now stay open and show the problem.
+- Delivery destination was wrongly set to the **donor's** address; it is now the **NGO's** address.
+- Requests could be approved/rejected repeatedly (creating duplicate deliveries); only `PENDING` requests can be decided.
+- Approving a request now auto-declines competing requests for the same food.
+- Delivering food now marks the **donation and request `COMPLETED`**, and notifies the NGO and donor at each step.
+- Deliveries can only move forward (Assigned → Picked up → In transit → Delivered); volunteers can **release** a mission before pickup.
+- Passwords/text containing `;` or `;;` were silently altered on save (login broke after restart); storage now escapes losslessly and writes **atomically**.
+- Editing a donation changed it in memory before validating; edits are now validated first. Deleting a donation cancels its pending requests; completed ones are protected.
+- NGO catalog showed expired/reserved food after typing in the search box; NGOs now default to `AVAILABLE`.
+- Notification badge never showed a count; it is now live. Sidebar highlight stays in sync with the page.
+- Registration validation (email format, required phone/address, null safety, 6+ char passwords).
+
+**Usability / new features**
+- Welcome banners, richer stat cards, “requests waiting for you” and “my active missions” on dashboards.
+- Expiry countdown (“⏰ 2 days left”), delivery progress bars, empty-state illustrations, status badges for every state.
+- Non-blocking toast confirmations, Enter-to-submit, past dates disabled in the date picker, click-to-read notifications.
+- One-click demo accounts on the login screen; password-match hint on registration.
+- Reports: category bars, food-rescued totals and top donors.
+
+---
+
+## 🛠️ Technology Stack
+
+- **Java**: 21 (LTS)
+- **GUI Framework**: JavaFX 21 (Controls, Graphics, Base)
+- **Build System**: Apache Maven
+- **Styling**: Modern JavaFX CSS (`style.css`)
+- **Persistence**: Local flat-file storage (`data/*.txt`)
+
+---
+
+## 📋 System Requirements
+
+- **Java Development Kit (JDK)**: Version 21 or higher
+- **Apache Maven**: Version 3.8+
+- Compatible with **macOS**, **Windows 10/11**, and **Linux**
+
+---
+
+## 🚀 How to Run
+
+1. Clone or extract the project folder:
+   ```bash
+   cd FoodBridge
+   ```
+
+2. Execute the Maven JavaFX plugin:
+   ```bash
+   mvn clean javafx:run
+   ```
+
+---
+
+## 🔑 Default Administrator Login
+
+On the first launch, the system automatically initializes an administrator account:
+- **Email**: `admin@foodbridge.local`
+- **Password**: `Admin@123`
+- **Role**: `ADMIN`
+
+Additional sample accounts available out-of-the-box:
+- **Donor**: `donor@bistro.local` | `Donor@123`
+- **NGO**: `ngo@hopebank.local` | `NGO@123`
+- **Volunteer**: `volunteer@courier.local` | `Volunteer@123`
+
+*(On the login screen, the one-click **demo account chips** sign you in as any role. You can also register your own brand new accounts directly via the Registration screen!)*
+
+---
+
+## 📂 Project Structure
+
+```text
+FoodBridge/
+├── pom.xml
+├── README.md
+├── document.md
+├── data/
+│   ├── users.txt
+│   ├── donations.txt
+│   ├── requests.txt
+│   ├── deliveries.txt
+│   ├── complaints.txt
+│   ├── notifications.txt
+│   └── activity_log.txt
+└── src/
+    └── main/
+        ├── java/
+        │   └── foodbridge/
+        │       ├── Main.java
+        │       ├── model/
+        │       ├── repository/
+        │       ├── service/
+        │       ├── controller/
+        │       ├── view/
+        │       └── util/
+        └── resources/
+            └── foodbridge/
+                └── css/
+                    └── style.css
 ```
 
-### Windows PowerShell
-```powershell
-javac -d out src/foodbridge/*.java
-java -cp out foodbridge.FoodBridgeApp
-```
+---
 
-The application creates/uses the `data/` folder in the current working directory.
+## 📸 Screenshots & Previews
 
-## Default admin account
-- Email: `admin@foodbridge.local`
-- Password: `Admin@123`
+- **Login Screen**: Modern split view featuring branding hero panel and responsive authentication card.
+- **Dashboard Overview**: Role-tailored metrics cards (Total Users, Active Batches, Deliveries) and live activity stream.
+- **Donation Management**: Searchable and filterable data tables with status badges (`AVAILABLE`, `RESERVED`, `COMPLETED`, `EXPIRED`).
+- **Delivery Tracker**: Multi-tab volunteer courier console with mission acceptance and transit progress buttons.
 
-Change this demo password before any real deployment. The first run creates this account automatically.
+---
 
-## Suggested demonstration sequence
-1. Log in as the default admin and log out.
-2. Register a Donor, an NGO and a Volunteer using three different email addresses.
-3. Log in as Admin and verify all three accounts.
-4. Log in as Donor and upload a food listing. Use a future expiry date/time.
-5. Log in as NGO, browse food and submit a request.
-6. Log in as Donor and approve the request.
-7. Log in as Volunteer, accept the approved task, mark it picked up, then delivered.
-8. Log in as NGO and confirm receipt.
-9. Submit a complaint from a user account; resolve it as Admin.
-10. Generate the Admin report.
+## ⚠️ Academic Scope & Known Limitations
 
-## Main features
-- Role-based registration and login
-- Admin verification of Donor, NGO and Volunteer accounts
-- Food listing with quantity, category, location, expiry and handling notes
-- NGO food requests and donor approval
-- Volunteer task assignment and delivery status workflow
-- NGO receipt confirmation
-- Complaint submission and Admin resolution
-- Summary report saved as `data/latest_report.txt`
-- Persistent text-file storage
+- **Storage**: Designed for single-system academic presentation using local file persistence rather than distributed relational databases.
+- **Security**: Passwords are stored as salted SHA-256 hashes (JDK only). Old plain-text accounts are upgraded automatically on their next login. For production, switch to BCrypt/Argon2.
+- **Network**: Operates entirely offline without external map APIs or email SMTP servers.
 
-## OOP concepts demonstrated
-- **Encapsulation:** private fields and controlled getters/setters in model classes
-- **Abstraction:** abstract `User` class and abstract `dashboardTitle()` method
-- **Inheritance:** `Donor`, `NGO`, `Volunteer`, and `Admin` extend `User`
-- **Polymorphism:** role-specific subclasses override `dashboardTitle()`, and users are stored in a `List<User>`
-- **Composition/association:** FoodRequest refers to FoodItem and NGO IDs; Delivery refers to request and volunteer IDs
-- **Enums:** `Role` restricts the user role values
+---
 
-## Data files
-- `users.txt`
-- `foods.txt`
-- `requests.txt`
-- `deliveries.txt`
-- `complaints.txt`
-- `latest_report.txt` (created when a report is generated)
+## 📄 Documentation
 
-Text fields are Base64-encoded before writing to pipe-delimited records so user-entered `|` characters do not break the record structure. This is an educational local prototype, not production-grade security.
-
-## Limitations and future improvements
-- Passwords are stored in reversible Base64-encoded records, not securely hashed. Do not use real passwords.
-- Location matching is based on user-entered area/address; GPS/maps are not implemented.
-- The prototype does not include live notifications, image uploads, online deployment, or payment.
-- Food safety is not certified by the software. Donors must ensure food is safe, properly stored, labelled for allergens, and collected before expiry.
-- Future scope: password hashing, database migration (MySQL), JavaFX GUI, stronger validation, audit logs, search by distance, and automated notifications.
+For full architectural breakdown, class diagrams, design patterns, and 25 university viva questions with answers, please consult [document.md](document.md).

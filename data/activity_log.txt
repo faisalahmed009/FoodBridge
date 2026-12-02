@@ -1,0 +1,3 @@
+ACT-001;;2026-11-20 10:00;;USR-ADMIN;;System Administrator;;SYSTEM_INIT;;FoodBridge platform initialized with default administrative account.
+ACT-002;;2026-11-20 12:00;;USR-DON1;;Green Garden Bistro;;DONATION_CREATED;;Created donation: Assorted Fresh Sandwiches (30.0 servings)
+ACT-003;;2026-11-20 14:30;;USR-NGO1;;Hope Food Bank;;REQUEST_SUBMITTED;;Requested 15.0 servings of Assorted Fresh Sandwiches

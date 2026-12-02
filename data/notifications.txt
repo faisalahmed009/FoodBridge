@@ -1,0 +1,2 @@
+NTF-001;;USR-ADMIN;;System Initialized;;FoodBridge platform started successfully.;;2026-11-20 10:00;;false
+NTF-002;;USR-DON1;;New Request Received;;Hope Food Bank requested 15.0 servings of Assorted Fresh Sandwiches;;2026-11-20 14:30;;false

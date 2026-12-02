@@ -1,0 +1,1 @@
+CMP-001;;USR-NGO1;;Hope Food Bank;;NGO;;Pickup Timing Delay;;Driver arrived 20 minutes after scheduled pickup slot.;;2026-11-18 17:00;;RESOLVED;;Discussed with dispatch team to optimize notification lead times.

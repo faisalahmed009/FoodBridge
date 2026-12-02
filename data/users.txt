@@ -1,0 +1,4 @@
+USR-ADMIN;;System Administrator;;admin@foodbridge.local;;Admin@123;;ADMIN;;+1234567890;;FoodBridge HQ;;2026-01-01 10:00;;System Administrator - Full Access Rights
+USR-DON1;;Green Garden Bistro;;donor@bistro.local;;Donor@123;;DONOR;;+1555234567;;42 Market Street, Downtown;;2026-01-10 11:30;;Restaurant
+USR-NGO1;;Hope Food Bank;;ngo@hopebank.local;;NGO@123;;NGO;;+1555876543;;108 Community Ave, Northside;;2026-01-12 14:00;;NGO-REG-4892
+USR-VOL1;;David Courier;;volunteer@courier.local;;Volunteer@123;;VOLUNTEER;;+1555987123;;15 Elm Street, Westside;;2026-01-15 09:15;;Car
