@@ -1,8 +1,32 @@
 # 🌱 FoodBridge — Desktop Food Donation Management System
 
+> 🌐 **LIVE PROJECT PORTFOLIO:** [Explore FoodBridge Portfolio](https://foodbridge-portfolio.vercel.app/)
+
+**Explore the interactive project presentation to discover FoodBridge's features, user roles, system architecture, workflows, and application interface.**
+
+---
+
 FoodBridge is a modern, responsive JavaFX desktop application designed to eliminate food waste by connecting food businesses (donors) directly with charities (NGOs) and community delivery volunteers.
 
 Built for academic evaluation, this project demonstrates clean Object-Oriented Programming (OOP), Model-View-Controller (MVC) architecture, and local file persistence without requiring external database engines or cloud infrastructure.
+
+---
+
+## 🌐 Live Project Portfolio
+
+**Experience FoodBridge through its dedicated interactive web portfolio.**
+
+🔗 **Portfolio:** https://foodbridge-portfolio.vercel.app/
+
+The portfolio provides a visual presentation of the complete project, including:
+
+- **Project Overview:** Understand the purpose, vision, and objectives of FoodBridge.
+- **Interactive Feature Showcase:** Explore the major functionalities of the application.
+- **User Role Demonstration:** Learn how Admins, Donors, NGOs, and Volunteers interact with the system.
+- **System Workflow:** Understand the complete food donation and delivery process.
+- **Technology Stack:** Explore the technologies and development tools used.
+- **Application Interface:** View the visual design and interface of the desktop application.
+- **Project Architecture:** Understand the OOP and MVC-based project structure.
 
 ---
 
@@ -20,7 +44,8 @@ Built for academic evaluation, this project demonstrates clean Object-Oriented P
 
 ## 🆕 What's New in This Version
 
-**Bug fixes**
+### Bug Fixes
+
 - Dashboard opened **blank** after login (view was handed to the controller before it was built).
 - Dialogs **closed and lost your input** on a validation error; they now stay open and show the problem.
 - Delivery destination was wrongly set to the **donor's** address; it is now the **NGO's** address.
@@ -34,9 +59,10 @@ Built for academic evaluation, this project demonstrates clean Object-Oriented P
 - Notification badge never showed a count; it is now live. Sidebar highlight stays in sync with the page.
 - Registration validation (email format, required phone/address, null safety, 6+ char passwords).
 
-**Usability / new features**
-- Welcome banners, richer stat cards, “requests waiting for you” and “my active missions” on dashboards.
-- Expiry countdown (“⏰ 2 days left”), delivery progress bars, empty-state illustrations, status badges for every state.
+### Usability / New Features
+
+- Welcome banners, richer stat cards, "requests waiting for you" and "my active missions" on dashboards.
+- Expiry countdown ("⏰ 2 days left"), delivery progress bars, empty-state illustrations, status badges for every state.
 - Non-blocking toast confirmations, Enter-to-submit, past dates disabled in the date picker, click-to-read notifications.
 - One-click demo accounts on the login screen; password-match hint on registration.
 - Reports: category bars, food-rescued totals and top donors.
@@ -64,11 +90,13 @@ Built for academic evaluation, this project demonstrates clean Object-Oriented P
 ## 🚀 How to Run
 
 1. Clone or extract the project folder:
+
    ```bash
    cd FoodBridge
    ```
 
 2. Execute the Maven JavaFX plugin:
+
    ```bash
    mvn clean javafx:run
    ```
@@ -78,11 +106,13 @@ Built for academic evaluation, this project demonstrates clean Object-Oriented P
 ## 🔑 Default Administrator Login
 
 On the first launch, the system automatically initializes an administrator account:
+
 - **Email**: `admin@foodbridge.local`
 - **Password**: `Admin@123`
 - **Role**: `ADMIN`
 
 Additional sample accounts available out-of-the-box:
+
 - **Donor**: `donor@bistro.local` | `Donor@123`
 - **NGO**: `ngo@hopebank.local` | `NGO@123`
 - **Volunteer**: `volunteer@courier.local` | `Volunteer@123`
@@ -132,6 +162,8 @@ FoodBridge/
 - **Donation Management**: Searchable and filterable data tables with status badges (`AVAILABLE`, `RESERVED`, `COMPLETED`, `EXPIRED`).
 - **Delivery Tracker**: Multi-tab volunteer courier console with mission acceptance and transit progress buttons.
 
+For a visual walkthrough, visit the [FoodBridge Live Portfolio](https://foodbridge-portfolio.vercel.app/).
+
 ---
 
 ## ⚠️ Academic Scope & Known Limitations
@@ -145,3 +177,10 @@ FoodBridge/
 ## 📄 Documentation
 
 For full architectural breakdown, class diagrams, design patterns, and 25 university viva questions with answers, please consult [document.md](document.md).
+
+---
+
+## 🔗 Project Links
+
+- 🌐 **Live Portfolio:** https://foodbridge-portfolio.vercel.app/
+- 💻 **GitHub Repository:** https://github.com/faisalahmed009/FoodBridge
